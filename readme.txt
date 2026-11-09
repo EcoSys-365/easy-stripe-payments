@@ -5,7 +5,7 @@ Tags: stripe, payments, donations, ecommerce, checkout
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4 
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -194,6 +194,9 @@ Yes, using the **Stripe Subscription Button**, **Subscription Checkout**, or the
 = Are there any trial or locked features? =  
 No. All code in this plugin is fully usable. Premium features are provided via a separate extension in compliance with WordPress.org guidelines.
 
+= Do you charge any Transaction Fees? =
+There are no additional transaction fees when using the Standard Checkout or Subscription Button with your own Stripe API keys — you only pay Stripe’s standard fees. For all other checkout forms powered via Stripe Connect, a small platform fee of 1.8% per transaction applies.
+
 = Does this plugin store credit card data? =  
 No. All payment information is securely handled by Stripe.
 
@@ -205,6 +208,9 @@ This plugin supports all payment methods that Stripe currently provides. The fol
 ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, Amazon Pay, American Express, Apple Pay, Bacs Direct Debit, Bancontact, Bank Transfers, BECS Direct Debit, Billie, BLIK, Boleto, Canadian Pre-authorized Debits (PADs), Capchase Pay, Cartes Bancaires, Cash App Pay, Cash-based Vouchers, China UnionPay, Click to Pay, Diners Club, Discover, EPS, FPX, Giropay, Google Pay, GrabPay, iDEAL, Interac, Japan Bank Transfer (Furikomi), JCB, Kakao Pay, Klarna, Konbini, Kriya, Link, Maestro, Mastercard, MB WAY, Mexico Bank Transfer (SPEI), MobilePay, Mondu, Multibanco, Naver Pay, OXXO, P24 (Przelewy24), Pay by Bank, PayCo, PayNow, PayPal, PayTo, Pix, PromptPay, Revolut Pay, Samsung Pay, Satispay, Scalapay, SEPA Direct Debit, SEPA Bank Transfer, SeQura, Sofort, South Korean Cards, Stablecoins (USDC/USDT), Sunbit, Swish, TWINT, UK Bank Transfer, USD Bank Transfer, Visa, WeChat Pay, Zip.
 
 == Changelog ==
+
+= 1.4.9 =
+* Documentation: Added a new FAQ clarifying Stripe processing fees and platform transaction fees.
 
 = 1.4.8 =
 * Updated the readme.txt documentation for improved clarity. No functional changes.
@@ -418,6 +424,9 @@ ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, 
 * Stripe Subscription Button for recurring payments
  
 == Upgrade Notice ==
+
+= 1.4.9 =
+* Documentation update: Clarified transaction fees for Standard Checkout, Subscription Button, and Stripe Connect checkout forms.
 
 = 1.4.8 =
 * Documentation-only update. No changes to plugin functionality.
