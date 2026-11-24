@@ -5,7 +5,7 @@ Tags: stripe, payments, donations, ecommerce, checkout
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4 
-Stable tag: 1.4.9
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ A light Stripe payment solution that automatically supports all current and futu
 
 **Easy Stripe Payments & Donations** lets you integrate Stripe Checkout into your WordPress site with minimal setup. Perfect for payments, donations, simple eCommerce needs, services, or subscriptions. [Live Demos](https://demo.ecosys365.com) | [Official Plugin Website](https://www.payments-and-donations.com)
 
-https://www.youtube.com/watch?v=iPNCHNTb_CI
+https://www.youtube.com/watch?v=InWG4-SO2yY
 
 == Screenshots ==
  
@@ -208,6 +208,9 @@ This plugin supports all payment methods that Stripe currently provides. The fol
 ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, Amazon Pay, American Express, Apple Pay, Bacs Direct Debit, Bancontact, Bank Transfers, BECS Direct Debit, Billie, BLIK, Boleto, Canadian Pre-authorized Debits (PADs), Capchase Pay, Cartes Bancaires, Cash App Pay, Cash-based Vouchers, China UnionPay, Click to Pay, Diners Club, Discover, EPS, FPX, Giropay, Google Pay, GrabPay, iDEAL, Interac, Japan Bank Transfer (Furikomi), JCB, Kakao Pay, Klarna, Konbini, Kriya, Link, Maestro, Mastercard, MB WAY, Mexico Bank Transfer (SPEI), MobilePay, Mondu, Multibanco, Naver Pay, OXXO, P24 (Przelewy24), Pay by Bank, PayCo, PayNow, PayPal, PayTo, Pix, PromptPay, Revolut Pay, Samsung Pay, Satispay, Scalapay, SEPA Direct Debit, SEPA Bank Transfer, SeQura, Sofort, South Korean Cards, Stablecoins (USDC/USDT), Sunbit, Swish, TWINT, UK Bank Transfer, USD Bank Transfer, Visa, WeChat Pay, Zip.
 
 == Changelog ==
+
+= 1.5.0 =
+* Documentation: Added a video tutorial to the WordPress.org plugin page covering plugin installation, Stripe account connection, and payment form setup.
 
 = 1.4.9 =
 * Documentation: Added a new FAQ clarifying Stripe processing fees and platform transaction fees.
@@ -424,6 +427,9 @@ ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, 
 * Stripe Subscription Button for recurring payments
  
 == Upgrade Notice ==
+
+= 1.5.0 =
+* A new quick-start video on the plugin page walks you through setting up Easy Stripe Payments & Donations.
 
 = 1.4.9 =
 * Documentation update: Clarified transaction fees for Standard Checkout, Subscription Button, and Stripe Connect checkout forms.
