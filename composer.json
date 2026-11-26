@@ -13,6 +13,6 @@
     "minimum-stability": "stable",
     "require": {
         "php": ">=7.4",
-        "stripe/stripe-php": "^21.3"
+        "stripe/stripe-php": "23.1.0"
     }
 }

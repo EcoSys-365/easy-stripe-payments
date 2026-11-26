@@ -105,6 +105,49 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
     }
 
     /**
+     * Serializes the client without its API key. Clients end up in sessions,
+     * caches, and queued jobs (often inside an EventNotification), which
+     * aren't protected like secrets.
+     */
+    public function __serialize(): array
+    {
+        $config = $this->config;
+        $config['api_key'] = null;
+
+        return [
+            'config' => $config,
+            'defaultOpts' => $this->defaultOpts,
+        ];
+    }
+
+    /**
+     * Restores a client without an API key, discarding keys embedded by older
+     * SDK versions too.
+     */
+    public function __unserialize(array $data): void
+    {
+        $data = Util::unmangleSerializedProperties($data);
+        $config = $data['config'] ?? self::DEFAULT_CONFIG;
+        $config['api_key'] = null;
+        $this->config = $config;
+        $this->defaultOpts = $data['defaultOpts'] ?? \Stripe\Util\RequestOptions::parse([]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function __debugInfo()
+    {
+        $config = $this->config;
+        $config['api_key'] = \Stripe\Util\RequestOptions::redactApiKey($config['api_key']);
+
+        return [
+            'config' => $config,
+            'defaultOpts' => $this->defaultOpts,
+        ];
+    }
+
+    /**
      * Gets the API key used by the client to send requests.
      *
      * @return null|string the API key used by the client to send requests
@@ -157,6 +200,22 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         }
 
         return $this->defaultOpts->headers['Stripe-Context'];
+    }
+
+    /**
+     * Returns a new client with the same configuration, scoped to the given Stripe Context.
+     *
+     * @param null|string|StripeContext $context
+     *
+     * @return static
+     */
+    public function withStripeContext($context)
+    {
+        $config = $this->config;
+        $config['stripe_account'] = null;
+        $config['stripe_context'] = $context;
+
+        return new static($config);
     }
 
     /**
@@ -247,6 +306,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         $opts = $defaultRequestOpts->merge($opts, true);
 
         $baseUrl = $opts->apiBase ?: $this->getApiBase();
+        $opts->apiBase = $baseUrl;
         $requestor = new ApiRequestor($this->apiKeyForRequest($opts), $baseUrl, $this->getAppInfo());
         list($response, $opts->apiKey) = $requestor->request($method, $path, $params, $opts->headers, $apiMode, ['stripe_client'], $opts->maxNetworkRetries);
         $opts->discardNonPersistentHeaders();
@@ -323,7 +383,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         $baseUrl = $opts->apiBase ?: $this->getApiBase();
         $requestor = new ApiRequestor($this->apiKeyForRequest($opts), $baseUrl, $this->getAppInfo());
         $apiMode = Util::getApiMode($path);
-        list($response, $opts->apiKey) = $requestor->requestStream($method, $path, $readBodyChunkCallable, $params, $opts->headers, $apiMode, ['stripe_client']);
+        list($response, $opts->apiKey) = $requestor->requestStream($method, $path, $readBodyChunkCallable, $params, $opts->headers, $apiMode, ['stripe_client'], $opts->maxNetworkRetries);
     }
 
     /**
@@ -372,14 +432,33 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
      */
     public function requestSearchResult($method, $path, $params, $opts)
     {
-        $obj = $this->request($method, $path, $params, $opts);
-        if (!$obj instanceof SearchResult) {
-            $received_class = \get_class($obj);
-            $msg = "Expected to receive `Stripe\\SearchResult` object from Stripe API. Instead received `{$received_class}`.";
+        $apiMode = Util::getApiMode($path);
+        if ('v1' === $apiMode) {
+            $obj = $this->request($method, $path, $params, $opts);
+            if (!$obj instanceof SearchResult) {
+                $received_class = \get_class($obj);
+                $msg = "Expected to receive `Stripe\\SearchResult` object from Stripe API. Instead received `{$received_class}`.";
 
-            throw new Exception\UnexpectedValueException($msg);
+                throw new Exception\UnexpectedValueException($msg);
+            }
+            $obj->setFilters($params);
+        } else {
+            $params = null === $params ? [] : $params;
+            $filters = $params;
+            $path = \explode('?', $path, 2)[0];
+            if (\array_key_exists('limit', $params)) {
+                $path .= '?limit=' . \rawurlencode((string) $params['limit']);
+                unset($params['limit']);
+            }
+            $obj = $this->request($method, $path, $params, $opts);
+            if (!$obj instanceof V2\SearchResult) {
+                $received_class = \get_class($obj);
+                $msg = "Expected to receive `Stripe\\V2\\SearchResult` object from Stripe API. Instead received `{$received_class}`.";
+
+                throw new Exception\UnexpectedValueException($msg);
+            }
+            $obj->setFilters($filters);
         }
-        $obj->setFilters($params);
 
         return $obj;
     }
@@ -502,7 +581,12 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
      * */
     public function deserialize($json, $apiMode = 'v1')
     {
-        return Util::convertToStripeObject(\json_decode($json, true), [], $apiMode);
+        $opts = clone $this->defaultOpts;
+        $opts->apiKey = $this->getApiKey();
+        $opts->apiBase = $this->getApiBase();
+        $opts->discardNonPersistentHeaders();
+
+        return Util::convertToStripeObject(\json_decode($json, true), $opts, $apiMode);
     }
 
     /**
