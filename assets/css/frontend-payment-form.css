@@ -83,8 +83,7 @@ shortcode_payment_form .campaign-image-box img {
 #espad_page #prices_box input.btn-check {
     box-shadow: none !important; 
 }
-#espad_page #prices_box label.btn,
-#espad_page .espad-advanced-checkout-switch label.btn {
+#espad_page #prices_box label.btn {
     padding: 13px !important;
     border: 1px solid #e1e1e1;
     border-radius: 7px;
@@ -423,9 +422,52 @@ button#submit:disabled:hover {
 }
 
 /* Advanced Checkout */
-.espad-advanced-checkout-switch__radio {
-    display: none !important;
+#espad_page .espad-advanced-checkout-switch > .espad-advanced-checkout-switch__radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
-#espad_page .espad-advanced-checkout-switch label.btn {
-    min-width: 180px !important;
+
+#espad_page .espad-advanced-checkout-switch > .espad-advanced-checkout-switch__label {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 180px;
+    max-width: 100%;
+    margin: 0 5px 10px 0;
+    padding: 13px;
+    border: 1px solid #e1e1e1;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--espad-switch-accent, #0d8889);
+    text-align: center;
+    cursor: pointer; 
+    transition: background-color 0.15s ease-in-out,
+                border-color 0.15s ease-in-out,
+                color 0.15s ease-in-out;    
+} 
+
+#espad_page .espad-advanced-checkout-switch
+    > .espad-advanced-checkout-switch__radio:not(:checked)
+    + .espad-advanced-checkout-switch__label:hover {
+    border-color: var(--espad-switch-accent, #0d8889);
+    background: var(--espad-switch-accent, #0d8889);
+    color: #fff;
+}
+
+#espad_page .espad-advanced-checkout-switch
+    > .espad-advanced-checkout-switch__radio:checked
+    + .espad-advanced-checkout-switch__label {
+    border-color: var(--espad-switch-accent, #0d8889);
+    background: var(--espad-switch-accent, #0d8889);
+    color: #fff;
+}
+
+#espad_page .espad-advanced-checkout-switch
+    > .espad-advanced-checkout-switch__radio:focus-visible
+    + .espad-advanced-checkout-switch__label {
+    outline: 2px solid var(--espad-switch-accent, #0d8889);
+    outline-offset: 2px;
 }

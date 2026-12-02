@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Stripe Payments
  * Description: A user-friendly WordPress plugin for accepting <strong>one-time and recurring Stripe payments</strong>. Perfect for businesses, freelancers and Non-Profit organizations. Secure, fast and fully PCI-compliant.
- * Version: 1.5.1
+ * Version: 1.5.2
  * Author: EcoSys365
  * Author URI: https://www.ecosys365.com
  * Plugin URI: https://www.payments-and-donations.com
@@ -239,9 +239,9 @@ function espd_add_payment_shortcode_scripts() {
         'espd-frontend-payment-style',
         ESPAD_PLUGIN_URL . 'assets/css/frontend-payment-form.css',
         array(),
-        '1.2.46'  
+        '1.2.49'  
     ); 
-       
+        
     // Enqueue built-in jQuery
     wp_enqueue_script('jquery');
 
@@ -1080,9 +1080,9 @@ add_action('admin_enqueue_scripts', function($hook) {
             'espad-admin-style',
             ESPAD_PLUGIN_URL . 'assets/css/espad.css',
             array(),
-            '1.0.325'
+            '1.0.326'
         );         
- 
+  
         // Enqueue WordPress built-in jQuery script
         wp_enqueue_script('jquery');
 

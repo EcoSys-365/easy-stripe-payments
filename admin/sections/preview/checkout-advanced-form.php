@@ -60,17 +60,19 @@
     <input type="hidden" id="advanced-one-time-button-label" value="<?php echo esc_attr( $payment_button ); ?>" />
     <input type="hidden" id="advanced-subscription-button-label" value="<?php echo esc_attr( $subscription_button_label ); ?>" />
     <input type="hidden" id="advanced-subscription-amount" value="<?php echo esc_attr( $subscription_amount ); ?>" />
-    <input type="hidden" id="advanced-subscription-currency" value="<?php echo esc_attr( $subscription_currency ); ?>" />    
-     
-            <div class="espad-advanced-checkout-switch">
+    <input type="hidden" id="advanced-subscription-currency" value="<?php echo esc_attr( $subscription_currency ); ?>" />   
+    
+            <?php $switch_color = sanitize_hex_color( $color ?? '' ) ?: '#0d8889'; ?>
+    
+            <div class="espad-advanced-checkout-switch" style="--espad-switch-accent: <?php echo esc_attr( $switch_color ); ?>;">
                 
                 <input type="radio" name="advanced_checkout_mode" id="radio-one-time" class="espad-advanced-checkout-switch__radio" value="one-time" checked>
-                <label class="btn btn-outline-primary" for="radio-one-time"><?php echo esc_html($one_time_button_label_switch); ?></label>
+                <label class="espad-advanced-checkout-switch__label" for="radio-one-time"><?php echo esc_html($one_time_button_label_switch); ?></label>
 
                 <input type="radio" name="advanced_checkout_mode" id="radio-subscription" class="espad-advanced-checkout-switch__radio" value="subscription">
-                <label class="btn btn-outline-primary" for="radio-subscription"><?php echo esc_html($subscription_button_label_switch); ?></label>
+                <label class="espad-advanced-checkout-switch__label" for="radio-subscription"><?php echo esc_html($subscription_button_label_switch); ?></label>
                 
-            </div> 
+            </div>      
     
             <?php require_once ESPAD_PLUGIN_PATH . 'admin/sections/preview/stripe-connect-warning.php'; ?>
         

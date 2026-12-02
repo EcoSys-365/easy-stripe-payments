@@ -1,4 +1,4 @@
-/* Easy Stripe Payments and Donations Plugin v1.5.1 */
+/* Easy Stripe Payments and Donations Plugin v1.5.2 */
 body, p {
     font-size: 15px !important;
 }
@@ -262,6 +262,7 @@ img.espad_lightbox {
     margin-bottom: 15px;
     width: 236px;
     text-align: center;
+    position: relative;  
 }
 #espad_page .btn-check:checked + .btn, 
 #espad_page :not(.btn-check) + .btn:active, 

@@ -10,9 +10,6 @@ $enqueue_inline_css = function() use ( $color, $amount_type ) {
       
     // Dynamic CSS
     $custom_css = "
-    #espad_page .espad-advanced-checkout-switch__radio:checked + .btn,
-    #espad_page :not(.espad-advanced-checkout-switch__radio) + .btn:active,
-    #espad_page #payment-form .espad-advanced-checkout-switch label.btn:hover,
     #espad_page .btn-check:checked + .btn,
     #espad_page :not(.btn-check) + .btn:active,
     #espad_page .btn:first-child:active,
