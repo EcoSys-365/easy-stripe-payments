@@ -5,7 +5,7 @@ Tags: stripe, payments, donations, ecommerce, checkout
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4 
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,9 @@ This plugin supports all payment methods that Stripe currently provides. The fol
 ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, Amazon Pay, American Express, Apple Pay, Bacs Direct Debit, Bancontact, Bank Transfers, BECS Direct Debit, Billie, BLIK, Boleto, Canadian Pre-authorized Debits (PADs), Capchase Pay, Cartes Bancaires, Cash App Pay, Cash-based Vouchers, China UnionPay, Click to Pay, Diners Club, Discover, EPS, FPX, Giropay, Google Pay, GrabPay, iDEAL, Interac, Japan Bank Transfer (Furikomi), JCB, Kakao Pay, Klarna, Konbini, Kriya, Link, Maestro, Mastercard, MB WAY, Mexico Bank Transfer (SPEI), MobilePay, Mondu, Multibanco, Naver Pay, OXXO, P24 (Przelewy24), Pay by Bank, PayCo, PayNow, PayPal, PayTo, Pix, PromptPay, Revolut Pay, Samsung Pay, Satispay, Scalapay, SEPA Direct Debit, SEPA Bank Transfer, SeQura, Sofort, South Korean Cards, Stablecoins (USDC/USDT), Sunbit, Swish, TWINT, UK Bank Transfer, USD Bank Transfer, Visa, WeChat Pay, Zip.
 
 == Changelog ==
+
+= 1.5.3 =
+* Fixed duplicate full name and email fields in Standard Checkout. The Stripe Payment Element now uses the details entered in the plugin’s form for payment methods such as iDEAL | Wero and Przelewy24 (P24).
  
 = 1.5.2 =
 * Advanced Checkout: Fixed a theme styling conflict so the One-Time and Subscription options use the configured checkout color when selected or hovered.
@@ -436,6 +439,9 @@ ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, 
 * Stripe Subscription Button for recurring payments
  
 == Upgrade Notice ==
+
+= 1.5.3 =
+* Update to prevent donors and customers from having to enter their name or email address twice in Standard Checkout.
 
 = 1.5.2 =
 * Fixes Advanced Checkout option styling, Multi-Step Checkout quantity buttons, and the overlapping form dropdown in the admin Preview tab.

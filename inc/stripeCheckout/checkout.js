@@ -359,7 +359,13 @@ async function initOneTimeCheckout(renderId) {
 
         paymentElement = elements.create("payment", {
             layout: choosedPaymentLayout,
-        });
+            fields: { 
+                billingDetails: {
+                    name: "never",
+                    email: "never",
+                },
+            },
+        });           
 
         paymentElement.on("ready", () => {
             if (renderId !== checkoutRenderId) return;
