@@ -163,7 +163,7 @@ foreach ($espad_info as $espad_label => $espad_value) {
     <div class="espd-faq-item">
         <div class="espd-faq-question"><?php echo esc_html(__('Do you charge any Transaction Fees?', 'easy-stripe-payments')); ?></div>
         <div class="espd-faq-answer">
-            <?php echo esc_html(__('There are no additional transaction fees when using the Standard Checkout or Subscription Button with your own Stripe API keys — you only pay Stripe’s standard fees. For all other checkout forms powered via Stripe Connect, a small platform fee of 1.8% per transaction applies.', 'easy-stripe-payments')); ?>
+            <?php echo esc_html(__('Easy Stripe Payments & Donations is free to use, with no monthly fees or hidden costs. A small platform fee of 1.8% applies to each transaction. Stripe automatically deducts this fee from the payment.', 'easy-stripe-payments')); ?>
         </div> 
     </div>    
     <div class="espd-faq-item">

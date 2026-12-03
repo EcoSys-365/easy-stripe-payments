@@ -196,36 +196,4 @@ echo wp_kses(
 
 ?>
 
-<br /><br /><br /><br /><br />
 
-<details class="espd-more-settings">
-	
-    <summary style="cursor: pointer; color: #2271b1; text-decoration: underline; margin-bottom: 15px;">
-        <?php echo esc_html(__( 'Advanced Settings (Manual API)', 'easy-stripe-payments' )); ?>
-    </summary>
-
-    <div class="espd-settings-content" style="margin-top: 20px; border-top: 1px solid #fff; padding-top: 10px;">
-        <h2><?php echo esc_html(__( 'Stripe API Keys', 'easy-stripe-payments' )); ?></h2>
-
-        <form method="post" action="">
-			
-    		<?php wp_nonce_field( 'espd_save_settings' ); ?>
-
-    		<table class="form-table">
-        		<tr valign="top">
-            		<th scope="row"><?php echo esc_html(__( 'Stripe Public Key', 'easy-stripe-payments' )); ?></th>
-            		<td><input type="text" name="espd_stripe_public_key" placeholder="**********" class="regular-text" required /></td>
-        		</tr>
-        		<tr valign="top">
-            		<th scope="row"><?php echo esc_html(__( 'Stripe Secret Key', 'easy-stripe-payments' )); ?></th>
-            		<td><input type="text" name="espd_stripe_secret_key" placeholder="**********" class="regular-text" required /></td>
-        		</tr>
-    		</table>
-
-    		<p><input type="submit" name="espd_settings_submit" class="button-primary" value="<?php echo esc_html(__( 'Save', 'easy-stripe-payments' )); ?>" /></p>
-			
-        </form>
-		
-    </div>
-	
-</details>

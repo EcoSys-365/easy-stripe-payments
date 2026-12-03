@@ -5,7 +5,7 @@ Tags: stripe, payments, donations, ecommerce, checkout
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4 
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,7 +195,7 @@ Yes, using the **Stripe Subscription Button**, **Subscription Checkout**, or the
 No. All code in this plugin is fully usable. Premium features are provided via a separate extension in compliance with WordPress.org guidelines.
 
 = Do you charge any Transaction Fees? =
-There are no additional transaction fees when using the Standard Checkout or Subscription Button with your own Stripe API keys — you only pay Stripe’s standard fees. For all other checkout forms powered via Stripe Connect, a small platform fee of 1.8% per transaction applies.
+Easy Stripe Payments & Donations is free to use, with no monthly fees or hidden costs. A small platform fee of 1.8% applies to each transaction. Stripe automatically deducts this fee from the payment.
 
 = Does this plugin store credit card data? =  
 No. All payment information is securely handled by Stripe.
@@ -208,6 +208,10 @@ This plugin supports all payment methods that Stripe currently provides. The fol
 ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, Amazon Pay, American Express, Apple Pay, Bacs Direct Debit, Bancontact, Bank Transfers, BECS Direct Debit, Billie, BLIK, Boleto, Canadian Pre-authorized Debits (PADs), Capchase Pay, Cartes Bancaires, Cash App Pay, Cash-based Vouchers, China UnionPay, Click to Pay, Diners Club, Discover, EPS, FPX, Giropay, Google Pay, GrabPay, iDEAL, Interac, Japan Bank Transfer (Furikomi), JCB, Kakao Pay, Klarna, Konbini, Kriya, Link, Maestro, Mastercard, MB WAY, Mexico Bank Transfer (SPEI), MobilePay, Mondu, Multibanco, Naver Pay, OXXO, P24 (Przelewy24), Pay by Bank, PayCo, PayNow, PayPal, PayTo, Pix, PromptPay, Revolut Pay, Samsung Pay, Satispay, Scalapay, SEPA Direct Debit, SEPA Bank Transfer, SeQura, Sofort, South Korean Cards, Stablecoins (USDC/USDT), Sunbit, Swish, TWINT, UK Bank Transfer, USD Bank Transfer, Visa, WeChat Pay, Zip.
 
 == Changelog ==
+
+= 1.5.4 =
+* Updated the plugin settings page.
+* Updated the plugin documentation in readme.txt and on the Help & FAQ page.
 
 = 1.5.3 =
 * Fixed duplicate full name and email fields in Standard Checkout. The Stripe Payment Element now uses the details entered in the plugin’s form for payment methods such as iDEAL | Wero and Przelewy24 (P24).
@@ -440,139 +444,140 @@ ACH Direct Debit, ACH Credit Transfer, Affirm, Afterpay/Clearpay, Alipay, Alma, 
  
 == Upgrade Notice ==
 
+= 1.5.4 =
+This release includes updates to the plugin settings page and documentation.
+
 = 1.5.3 =
-* Update to prevent donors and customers from having to enter their name or email address twice in Standard Checkout.
+Update to prevent donors and customers from having to enter their name or email address twice in Standard Checkout.
 
 = 1.5.2 =
-* Fixes Advanced Checkout option styling, Multi-Step Checkout quantity buttons, and the overlapping form dropdown in the admin Preview tab.
+Fixes Advanced Checkout option styling, Multi-Step Checkout quantity buttons, and the overlapping form dropdown in the admin Preview tab.
  
 = 1.5.1 =
-* Updates the Stripe PHP library to v23.1.0 and includes compatibility testing with WordPress 7.2. Requires PHP 7.4 or later.
+Updates the Stripe PHP library to v23.1.0 and includes compatibility testing with WordPress 7.2. Requires PHP 7.4 or later.
 
 = 1.5.0 =
-* A new quick-start video on the plugin page walks you through setting up Easy Stripe Payments & Donations.
+A new quick-start video on the plugin page walks you through setting up Easy Stripe Payments & Donations.
 
 = 1.4.9 =
-* Documentation update: Clarified transaction fees for Standard Checkout, Subscription Button, and Stripe Connect checkout forms.
+Documentation update: Clarified transaction fees for Standard Checkout, Subscription Button, and Stripe Connect checkout forms.
 
 = 1.4.8 =
-* Documentation-only update. No changes to plugin functionality.
+Documentation-only update. No changes to plugin functionality.
 
 = 1.4.7 =
-* Code quality improvement to ensure compliance with WordPress coding standards. No functional changes were required.
+Code quality improvement to ensure compliance with WordPress coding standards. No functional changes were required.
 
 = 1.4.6 =
-* Code quality and compatibility update. Replaced `parse_url()` with the WordPress-recommended `wp_parse_url()` function. No functional changes.
+Code quality and compatibility update. Replaced `parse_url()` with the WordPress-recommended `wp_parse_url()` function. No functional changes.
 
 = 1.4.5 =
-* Updated Stripe PHP library to v21.3.1 and raised the minimum PHP requirement to PHP 7.4. Please ensure your server is running PHP 7.4 or later before updating.
+Updated Stripe PHP library to v21.3.1 and raised the minimum PHP requirement to PHP 7.4. Please ensure your server is running PHP 7.4 or later before updating.
 
 = 1.4.4 =
-* Updated and tested for compatibility with WordPress 7.1.
+Updated and tested for compatibility with WordPress 7.1.
 
 = 1.4.3 =
-* Compatibility confirmed with WordPress 7.1. No functional changes were required.
+Compatibility confirmed with WordPress 7.1. No functional changes were required.
 
 = 1.4.2 =
-* Documentation and asset update showcasing the Multi-Step Checkout Builder with products, donations, custom fields, and Stripe payments. 
+Documentation and asset update showcasing the Multi-Step Checkout Builder with products, donations, custom fields, and Stripe payments. 
 
 = 1.4.1 =
-* Recommended update that improves payment return handling and fixes email notification and redirect-related PHP errors.
+Recommended update that improves payment return handling and fixes email notification and redirect-related PHP errors.
 
 = 1.4.0 =
-* New React-powered Checkout Builder with flexible multi-step checkouts, improved admin navigation, and better compatibility.
+New React-powered Checkout Builder with flexible multi-step checkouts, improved admin navigation, and better compatibility.
 
 = 1.3.16 =
-* Improved the plugin interface by removing the Setup section and refining the Help and FAQ and Premium tab content.
+Improved the plugin interface by removing the Setup section and refining the Help and FAQ and Premium tab content.
 
 = 1.3.15 =
-* Added new demo package images for the Standard Checkout example.
+Added new demo package images for the Standard Checkout example.
 
 = 1.3.14 = 
-* Improved compatibility with Stripe payment methods by preventing empty billing and shipping address fields from being sent during checkout.
+Improved compatibility with Stripe payment methods by preventing empty billing and shipping address fields from being sent during checkout.
 
 = 1.3.13 =
-* Improved checkout address handling by adding Country field support and shipping address data for better compatibility with Affirm and other Stripe payment methods.
+Improved checkout address handling by adding Country field support and shipping address data for better compatibility with Affirm and other Stripe payment methods.
 
 = 1.3.12 =
-* Maintenance release with general repository and release process improvements.
+Maintenance release with general repository and release process improvements.
 
 = 1.3.11 =
-* Improved Welcome page behavior by displaying the `Load Stripe Data` button only when Stripe is connected.
+Improved Welcome page behavior by displaying the `Load Stripe Data` button only when Stripe is connected.
 
 = 1.3.10 =
-* Updated to Stripe PHP Library v20.2.0 for improved compatibility with the latest Stripe platform, API enhancements, and future Stripe features.
+Updated to Stripe PHP Library v20.2.0 for improved compatibility with the latest Stripe platform, API enhancements, and future Stripe features.
 
 = 1.3.9 =
-* Fix rsync deployment configuration for WordPress.org release.
+Fix rsync deployment configuration for WordPress.org release.
 
 = 1.3.8 =
-* Test WordPress 7.0 compatibility and improve deployment workflow
+Test WordPress 7.0 compatibility and improve deployment workflow
 
 = 1.3.7 =
-* Improved deployment workflow stability and successfully tested compatibility with WordPress 7.0.
+Improved deployment workflow stability and successfully tested compatibility with WordPress 7.0.
 
 = 1.3.6 =
-* Improved admin dashboard performance with local payment statistics, added a new `Live Demos` section, introduced an `Open Source & Development` section with the official GitHub repository link, and successfully tested compatibility with WordPress 7.0.
+Improved admin dashboard performance with local payment statistics, added a new `Live Demos` section, introduced an `Open Source & Development` section with the official GitHub repository link, and successfully tested compatibility with WordPress 7.0.
 
 = 1.3.5 =
-* Improved Stripe Checkout UI stability, enhanced Help and FAQ documentation, and added official Live Demo integration for the WordPress.org repository.
+Improved Stripe Checkout UI stability, enhanced Help and FAQ documentation, and added official Live Demo integration for the WordPress.org repository.
 
 = 1.3.4 =
-* Introducing the brand new Advanced Checkout mode with support for one-time and subscription payments, plus major Stripe Checkout improvements and enhanced checkout stability.
+Introducing the brand new Advanced Checkout mode with support for one-time and subscription payments, plus major Stripe Checkout improvements and enhanced checkout stability.
 
 = 1.3.3 = 
-* This update improves Stripe metadata handling and fixes a PHP deprecation warning. Updating is recommended to ensure clean metadata and better tracking of Checkout Form IDs.
+This update improves Stripe metadata handling and fixes a PHP deprecation warning. Updating is recommended to ensure clean metadata and better tracking of Checkout Form IDs.
 
 = 1.3.2 =
-* Introduces a brand new Subscription Checkout, UI improvements, and enhanced payment button label customization.
+Introduces a brand new Subscription Checkout, UI improvements, and enhanced payment button label customization.
 
 = 1.3.1 =
-* Includes UI improvements for the checkout form and clearer Stripe connection setup. Recommended for a smoother user experience.
+Includes UI improvements for the checkout form and clearer Stripe connection setup. Recommended for a smoother user experience.
  
 = 1.3.0 =
-* Major update: Introduces Stripe Connect support along with security improvements for checkout forms and various UI enhancements. We recommend updating to benefit from new features, improved protection, and overall stability.
+Major update: Introduces Stripe Connect support along with security improvements for checkout forms and various UI enhancements. We recommend updating to benefit from new features, improved protection, and overall stability.
 
 = 1.2.1 =
-* Stripe library update: The plugin now uses Stripe PHP 19.4. This update includes the latest improvements, bug fixes, and security enhancements from Stripe. We recommend updating to ensure continued compatibility and stability.
+Stripe library update: The plugin now uses Stripe PHP 19.4. This update includes the latest improvements, bug fixes, and security enhancements from Stripe. We recommend updating to ensure continued compatibility and stability.
 
 = 1.2.0 =
-* Security improvement: The backend now safely escapes the selected form ID using `esc_html()`. This fixes a warning from the WordPress Plugin Checker and prevents potential XSS issues.
+Security improvement: The backend now safely escapes the selected form ID using `esc_html()`. This fixes a warning from the WordPress Plugin Checker and prevents potential XSS issues.
 
 = 1.1.1 =
-* Bugfix release: Fixes admin JavaScript errors, resolves WordPress 6.9.1 script dependency notices, and corrects styling issues in the checkout form.
+Bugfix release: Fixes admin JavaScript errors, resolves WordPress 6.9.1 script dependency notices, and corrects styling issues in the checkout form.
  
 = 1.1.0 =
-* Documentation update: Clarified supported Stripe payment methods.
+Documentation update: Clarified supported Stripe payment methods.
 
 = 1.0.9 =
-* Improves usability in the admin preview page by adding a direct shortcode copy option and includes documentation updates. No changes to payment functionality.
+Improves usability in the admin preview page by adding a direct shortcode copy option and includes documentation updates. No changes to payment functionality.
 
 = 1.0.8 =
-* This update adds more supported payment methods and currencies to the documentation and refreshes plugin images. No functional changes.
+This update adds more supported payment methods and currencies to the documentation and refreshes plugin images. No functional changes.
 
 = 1.0.7 =
-* Improves payment security and reliability by replacing session-based validation with direct Stripe Payment Intent verification. 
+Improves payment security and reliability by replacing session-based validation with direct Stripe Payment Intent verification. 
  
 = 1.0.6 =
-* Fixes a mobile display issue with the payment form. Recommended update for users accepting payments on smartphones.
+Fixes a mobile display issue with the payment form. Recommended update for users accepting payments on smartphones.
 
 = 1.0.5 =
-* This update includes documentation refinements and updated plugin assets. No functional changes.
+This update includes documentation refinements and updated plugin assets. No functional changes.
  
 = 1.0.4 =
-* This update ensures full compatibility with WordPress 6.9 and includes important documentation improvements.
+This update ensures full compatibility with WordPress 6.9 and includes important documentation improvements.
 
 = 1.0.3 =
-* Updated readme and plugin assets for clarity and presentation improvements.
+Updated readme and plugin assets for clarity and presentation improvements.
 
 = 1.0.2 =
-* Updated documentation for clarity
-* Plugin functionality remains unchanged
+Updated documentation for clarity. Plugin functionality remains unchanged.
 
 = 1.0.1 =
-* Updated documentation for clarity and additional instructions
-* Plugin functionality remains unchanged
+Updated documentation for clarity and additional instructions. Plugin functionality remains unchanged.
 
 = 1.0.0 =
-* Initial stable release with support for one-time payments, recurring payments, campaigns and Stripe subscriptions.
+Initial stable release with support for one-time payments, recurring payments, campaigns and Stripe subscriptions.
